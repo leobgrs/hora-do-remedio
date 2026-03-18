@@ -1,0 +1,364 @@
+:root {
+  --bg: #f5efe3;
+  --bg-strong: #f0e4cf;
+  --panel: rgba(255, 252, 246, 0.9);
+  --panel-border: rgba(134, 104, 54, 0.18);
+  --text: #2f2416;
+  --muted: #715d42;
+  --accent: #d66f37;
+  --accent-dark: #9c461f;
+  --danger: #a73a32;
+  --success: #28674b;
+  --shadow: 0 24px 60px rgba(77, 50, 17, 0.14);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Lexend", sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top left, rgba(255, 219, 177, 0.9), transparent 35%),
+    radial-gradient(circle at bottom right, rgba(214, 111, 55, 0.18), transparent 30%),
+    linear-gradient(180deg, #fcf7ee 0%, var(--bg) 100%);
+}
+
+.app-shell {
+  width: min(1180px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 32px 0 48px;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 24px;
+  align-items: stretch;
+  margin-bottom: 24px;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.8rem;
+  color: var(--accent-dark);
+  margin: 0 0 12px;
+}
+
+h1 {
+  font-size: clamp(2.6rem, 6vw, 4.8rem);
+  line-height: 0.95;
+  margin: 0;
+  max-width: 10ch;
+}
+
+.hero-copy,
+.panel-heading p,
+.medicine-notes,
+.alert-meta,
+#nextReminderMeta {
+  color: var(--muted);
+}
+
+.hero-copy {
+  font-size: 1.12rem;
+  line-height: 1.6;
+  max-width: 58ch;
+  margin: 16px 0 0;
+}
+
+.panel,
+.hero-card {
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: 28px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(10px);
+}
+
+.hero-card {
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.88), rgba(253, 239, 215, 0.92)),
+    var(--panel);
+}
+
+.hero-card-label {
+  margin: 0 0 8px;
+  color: var(--accent-dark);
+  font-weight: 600;
+}
+
+#nextReminder {
+  font-size: 1.6rem;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(300px, 380px) 1fr;
+  gap: 24px;
+}
+
+.panel {
+  padding: 24px;
+}
+
+.panel-heading h2 {
+  margin: 0;
+  font-size: 1.6rem;
+}
+
+.panel-heading p {
+  margin: 8px 0 0;
+}
+
+.medicine-form {
+  display: grid;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+label {
+  display: grid;
+  gap: 8px;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+input,
+textarea,
+button {
+  font: inherit;
+}
+
+input,
+textarea {
+  width: 100%;
+  border: 2px solid rgba(113, 93, 66, 0.18);
+  border-radius: 18px;
+  padding: 16px 18px;
+  font-size: 1.05rem;
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--text);
+}
+
+input:focus,
+textarea:focus {
+  outline: 3px solid rgba(214, 111, 55, 0.18);
+  border-color: rgba(214, 111, 55, 0.55);
+}
+
+.checkbox-row {
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 12px;
+}
+
+.checkbox-row input {
+  width: 24px;
+  height: 24px;
+  margin: 0;
+}
+
+button {
+  border: 0;
+  border-radius: 999px;
+  padding: 14px 18px;
+  cursor: pointer;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+}
+
+.primary-button,
+.secondary-button,
+.danger-button {
+  font-weight: 700;
+}
+
+.primary-button {
+  background: var(--accent);
+  color: #fff9f3;
+  box-shadow: 0 14px 30px rgba(214, 111, 55, 0.25);
+}
+
+.secondary-button {
+  background: rgba(255, 255, 255, 0.88);
+  color: var(--accent-dark);
+  border: 1px solid rgba(214, 111, 55, 0.18);
+}
+
+.danger-button {
+  background: rgba(167, 58, 50, 0.12);
+  color: var(--danger);
+}
+
+.medicine-list,
+.alerts-list,
+.schedule-list {
+  display: grid;
+  gap: 14px;
+}
+
+.empty-state,
+.empty-alert {
+  margin: 20px 0 0;
+  padding: 18px;
+  border-radius: 18px;
+  color: var(--muted);
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.medicine-card,
+.alert-card {
+  border-radius: 24px;
+  padding: 18px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(113, 93, 66, 0.1);
+}
+
+.medicine-card-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: start;
+}
+
+.medicine-title,
+.alert-title {
+  margin: 0;
+  font-size: 1.35rem;
+}
+
+.medicine-dose {
+  margin: 4px 0 0;
+  color: var(--accent-dark);
+  font-weight: 600;
+}
+
+.medicine-notes {
+  margin: 14px 0 0;
+}
+
+.schedule-row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 12px;
+  border-radius: 18px;
+  padding: 14px;
+  background: var(--bg);
+}
+
+.schedule-time {
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.schedule-status {
+  color: var(--muted);
+}
+
+.schedule-status strong {
+  display: block;
+  color: var(--text);
+}
+
+.taken-pill {
+  padding: 8px 12px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.taken-pill.pending {
+  background: rgba(214, 111, 55, 0.14);
+  color: var(--accent-dark);
+}
+
+.taken-pill.done {
+  background: rgba(40, 103, 75, 0.14);
+  color: var(--success);
+}
+
+.alert-panel {
+  margin-top: 24px;
+}
+
+.alert-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  border: 2px solid rgba(214, 111, 55, 0.28);
+  animation: pulse 1.2s ease-in-out infinite alternate;
+}
+
+.alert-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+@keyframes pulse {
+  from {
+    transform: scale(1);
+    box-shadow: 0 0 0 rgba(214, 111, 55, 0.18);
+  }
+  to {
+    transform: scale(1.01);
+    box-shadow: 0 18px 34px rgba(214, 111, 55, 0.16);
+  }
+}
+
+@media (max-width: 920px) {
+  .hero,
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  h1 {
+    max-width: 13ch;
+  }
+}
+
+@media (max-width: 640px) {
+  .app-shell {
+    width: min(100% - 20px, 100%);
+    padding-top: 18px;
+  }
+
+  .panel,
+  .hero-card {
+    padding: 20px;
+    border-radius: 22px;
+  }
+
+  .schedule-row,
+  .alert-card {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+
+  .medicine-card-header,
+  .alert-card {
+    flex-direction: column;
+  }
+
+  .alert-actions {
+    width: 100%;
+  }
+
+  .alert-actions button {
+    width: 100%;
+  }
+}

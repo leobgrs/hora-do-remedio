@@ -1,0 +1,24 @@
+{
+  "name": "Hora do Remedio",
+  "short_name": "Remedios",
+  "description": "Lembretes de remedios com destaque para idosos e cuidadoras.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f5efe3",
+  "theme_color": "#d66f37",
+  "lang": "pt-BR",
+  "icons": [
+    {
+      "src": "icons/icon-192.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

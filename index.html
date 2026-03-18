@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lembrete de Remedios</title>
+  <meta name="theme-color" content="#d66f37">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Hora do Remedio">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-192.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Cuidado diario</p>
+        <h1>Hora do remedio, no tempo certo.</h1>
+        <p class="hero-copy">
+          Um painel simples para idosos e cuidadoras acompanharem horarios, receberem alarmes sonoros
+          e marcarem cada dose como tomada.
+        </p>
+      </div>
+      <div class="hero-card">
+        <p class="hero-card-label">Proximo lembrete</p>
+        <strong id="nextReminder">Nenhum remedio agendado</strong>
+        <span id="nextReminderMeta">Cadastre o primeiro horario abaixo.</span>
+        <button id="enableNotificationsButton" class="secondary-button" type="button">Ativar notificacoes</button>
+        <button id="testAlarmButton" class="secondary-button" type="button">Testar alarme</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="panel form-panel">
+        <div class="panel-heading">
+          <h2>Novo remedio</h2>
+          <p>Preencha com letras grandes e instrucoes curtas.</p>
+        </div>
+
+        <form id="medicineForm" class="medicine-form">
+          <label>
+            Nome do remedio
+            <input id="medicineName" name="medicineName" type="text" placeholder="Ex.: Losartana" required>
+          </label>
+
+          <label>
+            Dose
+            <input id="medicineDose" name="medicineDose" type="text" placeholder="Ex.: 1 comprimido" required>
+          </label>
+
+          <label>
+            Horarios
+            <input id="medicineTimes" name="medicineTimes" type="text" placeholder="08:00, 14:00, 20:00" required>
+          </label>
+
+          <label>
+            Observacoes
+            <textarea id="medicineNotes" name="medicineNotes" rows="3" placeholder="Ex.: tomar depois do cafe"></textarea>
+          </label>
+
+          <label class="checkbox-row">
+            <input id="caregiverMode" name="caregiverMode" type="checkbox">
+            Avisar tambem a cuidadora no painel
+          </label>
+
+          <button class="primary-button" type="submit">Salvar lembrete</button>
+        </form>
+      </section>
+
+      <section class="panel agenda-panel">
+        <div class="panel-heading">
+          <h2>Agenda de hoje</h2>
+          <p>Aperte "Tomado" para registrar cada horario.</p>
+        </div>
+
+        <div id="emptyState" class="empty-state">
+          Nenhum remedio cadastrado ainda.
+        </div>
+        <div id="medicineList" class="medicine-list"></div>
+      </section>
+    </main>
+
+    <section class="panel alert-panel">
+      <div class="panel-heading">
+        <h2>Alertas ativos</h2>
+        <p>Quando chegar a hora, o aviso aparece aqui com destaque forte.</p>
+      </div>
+      <div id="alertsList" class="alerts-list">
+        <p class="empty-alert">Sem alarmes no momento.</p>
+      </div>
+    </section>
+  </div>
+
+  <template id="medicineCardTemplate">
+    <article class="medicine-card">
+      <div class="medicine-card-header">
+        <div>
+          <h3 class="medicine-title"></h3>
+          <p class="medicine-dose"></p>
+        </div>
+        <button class="danger-button delete-button" type="button">Excluir</button>
+      </div>
+      <p class="medicine-notes"></p>
+      <div class="schedule-list"></div>
+    </article>
+  </template>
+
+  <template id="alertTemplate">
+    <article class="alert-card">
+      <div>
+        <p class="alert-title"></p>
+        <span class="alert-meta"></span>
+      </div>
+      <div class="alert-actions">
+        <button class="secondary-button alert-snooze" type="button">Silenciar 5 min</button>
+        <button class="primary-button alert-action" type="button">Marcar como tomado</button>
+      </div>
+    </article>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
