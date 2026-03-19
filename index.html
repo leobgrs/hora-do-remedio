@@ -95,6 +95,16 @@
         <p class="empty-alert">Sem alarmes no momento.</p>
       </div>
     </section>
+
+    <section class="panel history-panel">
+      <div class="panel-heading">
+        <h2>Historico de doses</h2>
+        <p>Os remedios cadastrados se repetem todos os dias e cada tomada fica registrada por data.</p>
+      </div>
+      <div id="historyList" class="history-list">
+        <p class="empty-alert">Nenhuma dose registrada ainda.</p>
+      </div>
+    </section>
   </div>
 
   <template id="medicineCardTemplate">
@@ -121,6 +131,16 @@
         <button class="secondary-button alert-snooze" type="button">Silenciar 5 min</button>
         <button class="primary-button alert-action" type="button">Marcar como tomado</button>
       </div>
+    </article>
+  </template>
+
+  <template id="historyTemplate">
+    <article class="history-card">
+      <div class="history-card-header">
+        <h3 class="history-date"></h3>
+        <span class="history-count"></span>
+      </div>
+      <div class="history-items"></div>
     </article>
   </template>
 

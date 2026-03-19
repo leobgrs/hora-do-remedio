@@ -9,8 +9,10 @@ const nextReminder = document.getElementById("nextReminder");
 const nextReminderMeta = document.getElementById("nextReminderMeta");
 const testAlarmButton = document.getElementById("testAlarmButton");
 const enableNotificationsButton = document.getElementById("enableNotificationsButton");
+const historyList = document.getElementById("historyList");
 const medicineCardTemplate = document.getElementById("medicineCardTemplate");
 const alertTemplate = document.getElementById("alertTemplate");
+const historyTemplate = document.getElementById("historyTemplate");
 
 let medicines = loadMedicines();
 let activeAlertKeys = new Set();
@@ -136,6 +138,7 @@ function render() {
 
   renderNextReminder();
   renderAlerts();
+  renderHistory();
   updateNotificationButton();
 }
 
@@ -300,6 +303,67 @@ function renderAlerts() {
   });
 }
 
+function renderHistory() {
+  const entries = medicines.flatMap((medicine) =>
+    Object.entries(medicine.takenLog || {}).flatMap(([date, times]) =>
+      times.map((time) => ({
+        date,
+        time,
+        name: medicine.name,
+        dose: medicine.dose,
+        caregiverMode: medicine.caregiverMode
+      }))
+    )
+  );
+
+  entries.sort((a, b) => {
+    const dateCompare = b.date.localeCompare(a.date);
+    return dateCompare || a.time.localeCompare(b.time);
+  });
+
+  const groupedEntries = entries.reduce((groups, entry) => {
+    if (!groups[entry.date]) {
+      groups[entry.date] = [];
+    }
+    groups[entry.date].push(entry);
+    return groups;
+  }, {});
+
+  historyList.innerHTML = "";
+
+  const groupedDates = Object.keys(groupedEntries);
+  if (!groupedDates.length) {
+    historyList.innerHTML = '<p class="empty-alert">Nenhuma dose registrada ainda.</p>';
+    return;
+  }
+
+  groupedDates.forEach((date) => {
+    const fragment = historyTemplate.content.cloneNode(true);
+    const title = fragment.querySelector(".history-date");
+    const count = fragment.querySelector(".history-count");
+    const items = fragment.querySelector(".history-items");
+    const formattedDate = formatHistoryDate(date);
+
+    title.textContent = formattedDate;
+    count.textContent = `${groupedEntries[date].length} dose${groupedEntries[date].length > 1 ? "s" : ""}`;
+
+    groupedEntries[date].forEach((entry) => {
+      const row = document.createElement("div");
+      row.className = "history-item";
+      row.innerHTML = `
+        <div class="history-time">${entry.time}</div>
+        <div class="history-meta">
+          <strong>${entry.name}</strong>
+          <span>${entry.dose}${entry.caregiverMode ? " • registrado para cuidadora" : ""}</span>
+        </div>
+      `;
+      items.appendChild(row);
+    });
+
+    historyList.appendChild(fragment);
+  });
+}
+
 function playAlarmPattern() {
   try {
     if (!audioContext) {
@@ -381,6 +445,16 @@ function snoozeAlert(medicineId, time) {
   snoozedAlerts.set(alertKey, Date.now() + 5 * 60 * 1000);
   renderAlerts();
   syncAlarmLoop();
+}
+
+function formatHistoryDate(dateString) {
+  const [year, month, day] = dateString.split("-").map(Number);
+  const date = new Date(year, month - 1, day);
+  return new Intl.DateTimeFormat("pt-BR", {
+    day: "2-digit",
+    month: "long",
+    year: "numeric"
+  }).format(date);
 }
 
 async function registerServiceWorker() {

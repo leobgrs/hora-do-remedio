@@ -204,7 +204,9 @@ button:hover {
 
 .medicine-list,
 .alerts-list,
-.schedule-list {
+.schedule-list,
+.history-list,
+.history-items {
   display: grid;
   gap: 14px;
 }
@@ -294,6 +296,10 @@ button:hover {
   margin-top: 24px;
 }
 
+.history-panel {
+  margin-top: 24px;
+}
+
 .alert-card {
   display: flex;
   justify-content: space-between;
@@ -307,6 +313,53 @@ button:hover {
   display: flex;
   gap: 10px;
   flex-wrap: wrap;
+}
+
+.history-card {
+  border-radius: 24px;
+  padding: 18px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(113, 93, 66, 0.1);
+}
+
+.history-card-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+}
+
+.history-date {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.history-count {
+  color: var(--accent-dark);
+  font-weight: 700;
+}
+
+.history-item {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 12px;
+  align-items: center;
+  border-radius: 18px;
+  padding: 14px;
+  background: var(--bg);
+}
+
+.history-time {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.history-meta strong {
+  display: block;
+}
+
+.history-meta span {
+  color: var(--muted);
 }
 
 @keyframes pulse {
